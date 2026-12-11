@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bütçe Takip Paneli</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <header>
+    <h1>💰 Bütçe Takip Paneli</h1>
+    <div class="actions">
+      <label class="btn">CSV İçe Aktar<input type="file" id="csv-in" accept=".csv,text/csv" hidden></label>
+      <button id="csv-out" class="btn">CSV Dışa Aktar</button>
+      <button id="sample" class="btn ghost">Örnek Veri</button>
+      <button id="clear" class="btn danger">Tümünü Sil</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card"><span>Gelir</span><b id="sum-income" class="pos">0</b></div>
+      <div class="card"><span>Gider</span><b id="sum-expense" class="neg">0</b></div>
+      <div class="card"><span>Bakiye</span><b id="sum-balance">0</b></div>
+      <div class="card">
+        <span>Dönem</span>
+        <select id="month"></select>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Yeni İşlem</h2>
+      <form id="form">
+        <input type="date" id="f-date" required>
+        <input type="text" id="f-desc" placeholder="Açıklama" required>
+        <input type="text" id="f-cat" placeholder="Kategori" list="cats" required>
+        <datalist id="cats"></datalist>
+        <input type="number" id="f-amount" placeholder="Tutar" step="0.01" min="0.01" required>
+        <select id="f-type">
+          <option value="expense">Gider</option>
+          <option value="income">Gelir</option>
+        </select>
+        <button type="submit" class="btn primary">Ekle</button>
+      </form>
+    </section>
+
+    <section class="charts">
+      <div class="panel"><h2>Kategoriye Göre Gider</h2><canvas id="pie"></canvas></div>
+      <div class="panel"><h2>Aylık Gelir / Gider</h2><canvas id="bar"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <h2>İşlemler</h2>
+      <p id="empty" hidden>Henüz işlem yok. Ekleyin, CSV aktarın veya "Örnek Veri"yi deneyin.</p>
+      <div class="table-wrap">
+        <table id="table">
+          <thead><tr><th>Tarih</th><th>Açıklama</th><th>Kategori</th><th class="r">Tutar</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="hint">CSV formatı: <code>tarih,açıklama,kategori,tutar,tür</code> (tür: gelir/gider). Tür yoksa negatif tutar gider sayılır. Ayraç <code>,</code> veya <code>;</code> olabilir.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
