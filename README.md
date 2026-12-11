@@ -38,3 +38,6 @@ Hiçbir veri sunucuya gönderilmez.
 
 ## Lisans
 MIT
+
+## Geliştirici
+Burak Köse · Plate Medya Prodüksiyon · [@buurakosee](https://github.com/buurakosee)
