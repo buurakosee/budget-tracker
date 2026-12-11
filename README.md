@@ -11,6 +11,14 @@ Gelir ve giderlerinizi takip eden, grafik gösteren ve CSV ile veri alıp veren 
 - CSV dışa aktarma (Excel uyumlu, UTF-8 BOM)
 - Örnek veri butonu
 
+## 📋 Günlük Müşteri & Alacak Takip
+Genel bütçeden ayrı çalışan müşteri bölümü (çift sayım olmaması için genel bakiyeye karışmaz):
+- Her kayıt: tarih, müşteri, not, **ana para** (gelir), **masraf** (gider), **tahsil edilen**
+- **Net kazanç** = ana para − masraf
+- **Kalan alacak** = ana para − tahsil edilen; "+ Tahsilat" ile sonradan ödeme eklenir
+- Müşteri bazında toplamlar (en çok alacaklı müşteri üstte) ve aya göre filtre
+- CSV dışa aktarma
+
 ## CSV formatı
 ```csv
 tarih,açıklama,kategori,tutar,tür

@@ -61,8 +61,44 @@
       </div>
     </section>
 
+    <section class="panel" id="cust">
+      <h2>📋 Günlük Müşteri &amp; Alacak Takip</h2>
+      <div class="cards small">
+        <div class="card"><span>Müşteri Ana Para</span><b id="c-principal">0</b></div>
+        <div class="card"><span>Masraflarım</span><b id="c-expense" class="neg">0</b></div>
+        <div class="card"><span>Net Kazanç</span><b id="c-net">0</b></div>
+        <div class="card"><span>Tahsil Edilen</span><b id="c-paid" class="pos">0</b></div>
+        <div class="card"><span>Kalan Alacak</span><b id="c-due" class="warn">0</b></div>
+      </div>
+      <form id="c-form">
+        <input type="date" id="c-date" required>
+        <input type="text" id="c-name" placeholder="Müşteri" list="c-names" required>
+        <datalist id="c-names"></datalist>
+        <input type="text" id="c-note" placeholder="Not / iş">
+        <input type="number" id="c-amt" placeholder="Ana para" step="0.01" min="0" required>
+        <input type="number" id="c-exp" placeholder="Masrafım" step="0.01" min="0">
+        <input type="number" id="c-pd" placeholder="Tahsil edilen" step="0.01" min="0">
+        <button type="submit" class="btn primary">Ekle</button>
+      </form>
+      <div class="table-wrap">
+        <table id="c-table">
+          <thead><tr><th>Tarih</th><th>Müşteri</th><th>Not</th><th class="r">Ana Para</th><th class="r">Masraf</th><th class="r">Net</th><th class="r">Tahsil</th><th class="r">Kalan</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <h3>Müşteri Bazında</h3>
+      <div class="table-wrap">
+        <table id="c-sum">
+          <thead><tr><th>Müşteri</th><th class="r">Ana Para</th><th class="r">Masraf</th><th class="r">Net</th><th class="r">Kalan Alacak</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="actions"><button id="c-out" class="btn">Müşteri CSV Dışa Aktar</button></div>
+    </section>
+
     <p class="hint">CSV formatı: <code>tarih,açıklama,kategori,tutar,tür</code> (tür: gelir/gider). Tür yoksa negatif tutar gider sayılır. Ayraç <code>,</code> veya <code>;</code> olabilir.</p>
   </main>
   <script src="app.js"></script>
+  <script src="customers.js"></script>
 </body>
 </html>

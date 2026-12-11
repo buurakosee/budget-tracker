@@ -28,3 +28,9 @@ td button { background:none; border:0; color:var(--muted); cursor:pointer; font-
 td button:hover { color:var(--neg); }
 .hint { color:var(--muted); font-size:.85rem; }
 code { background:#0f172a; padding:.1rem .35rem; border-radius:4px; }
+.warn { color:#fbbf24; }
+.cards.small { grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin-bottom:1rem; }
+.cards.small .card { background:#0f172a; }
+#cust h3 { margin:1.2rem 0 .5rem; font-size:.95rem; color:var(--muted); }
+#cust form { margin-bottom:1rem; }
+td .pay { background:none; border:1px solid #334155; border-radius:6px; padding:.1rem .4rem; font-size:.8rem; color:var(--pos); }

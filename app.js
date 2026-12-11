@@ -87,7 +87,8 @@ function exportCSV() {
 // ---------- Render ----------
 function render() {
   // dönem seçici
-  const months = [...new Set(items.map((i) => monthOf(i.date)))].sort().reverse();
+  const custRows = JSON.parse(localStorage.getItem("budget-tracker:customers:v1") || "[]");
+  const months = [...new Set([...items, ...custRows].map((i) => monthOf(i.date)))].sort().reverse();
   const sel = $("month"), cur = sel.value || "all";
   sel.innerHTML = '<option value="all">Tümü</option>' + months.map((m) => `<option value="${m}">${m}</option>`).join("");
   sel.value = months.includes(cur) || cur === "all" ? cur : "all";
